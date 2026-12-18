@@ -1,0 +1,61 @@
+services:
+  operis-app:
+    build: .
+    image: operis-hub:1.0.0
+    ports:
+      - "127.0.0.1:8084:8083"
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/operisDb
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5436:5432"
+    environment:
+      POSTGRES_USER: operis
+      POSTGRES_PASSWORD: operis
+      POSTGRES_DB: operisDb
+    volumes:
+      - operis_postgresql_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "operis", "-d", "operisDb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  postgres-test:
+    image: postgres:18-alpine
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:5437:5432"
+    environment:
+      POSTGRES_PASSWORD: operis_test
+      POSTGRES_DB: operis_test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "operis_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    ports:
+      - "127.0.0.1:5506:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@operis.fr
+      PGADMIN_DEFAULT_PASSWORD: operis
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - operis_pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  operis_postgresql_data:
+  operis_pgadmin_data:

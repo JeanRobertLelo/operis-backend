@@ -1,0 +1,94 @@
+# IntelliJ IDEA Ultimate — exécuter les requêtes une à une dans cet ordre.
+# Le scénario crée un projet de démo à chaque exécution.
+@base = http://localhost:8080
+
+### 1 — Login ADMIN (propriétaire Premium de la démo)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@operis.test","password":"AdminDemo2026!"}
+
+> {% client.global.set("token", response.body.accessToken); %}
+
+### 2 — Consultation du compte
+GET {{base}}/api/me
+Authorization: Bearer {{token}}
+
+### 3 — Créer un nouveau projet
+POST {{base}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"Projet HTTP Client","description":"Scénario de validation de bout en bout."}
+
+> {% client.global.set("projectId", response.body.id); %}
+
+### 4 — Ajouter Thomas
+POST {{base}}/api/projects/{{projectId}}/members
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"email":"user@operis.test"}
+
+> {% client.global.set("memberId", response.body.members.find(m => m.email === "user@operis.test").id); %}
+
+### 5 — Créer une tâche
+POST {{base}}/api/projects/{{projectId}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Analyser les besoins","description":"Préparer la migration","assignedTo":{{memberId}}}
+
+> {% client.global.set("taskId", response.body.id); %}
+
+### 6 — Archiver trop tôt : attendu 409
+DELETE {{base}}/api/projects/{{projectId}}
+Authorization: Bearer {{token}}
+
+### 7 — En cours
+PUT {{base}}/api/projects/{{projectId}}/tasks/{{taskId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"IN_PROGRESS"}
+
+### 8 — Terminé
+PUT {{base}}/api/projects/{{projectId}}/tasks/{{taskId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"DONE"}
+
+### 9 — Historique
+GET {{base}}/api/projects/{{projectId}}/tasks/{{taskId}}/history
+Authorization: Bearer {{token}}
+
+### 10 — CSV Premium (période large, modifier les dates si besoin)
+GET {{base}}/api/projects/{{projectId}}/export/csv?status=DONE&startDate=2024-01-01&endDate=2030-12-31
+Authorization: Bearer {{token}}
+
+### 11 — Repasser FREE
+PUT {{base}}/api/me/subscription
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"plan":"FREE"}
+
+### 12 — Export interdit (403)
+GET {{base}}/api/projects/{{projectId}}/export/csv?status=DONE&startDate=2024-01-01&endDate=2030-12-31
+Authorization: Bearer {{token}}
+
+### 13 — Restaurer l'offre Premium du compte de démo
+PUT {{base}}/api/me/subscription
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"plan":"PREMIUM"}
+
+### 14 — Archiver : attendu 204
+DELETE {{base}}/api/projects/{{projectId}}
+Authorization: Bearer {{token}}
+
+### 15 — Lister les projets archivés
+GET {{base}}/api/projects?archived=true
+Authorization: Bearer {{token}}

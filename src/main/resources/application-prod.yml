@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: "${DATABASE_URL}"
+    username: "${DATABASE_USERNAME}"
+    password: "${DATABASE_PASSWORD}"
+operis:
+  security:
+    jwt-secret: "${OPERIS_JWT_SECRET}"
+  demo:
+    enabled: false
+  billing:
+    self-service: false
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

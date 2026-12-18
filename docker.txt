@@ -1,0 +1,69 @@
+docker compose up --build
+docker compose down
+docker build -t jlelo/operis:1.0.0 .
+
+
+4. Différence entre les commandes Docker
+Construire uniquement ton image
+docker build -t operis-hub .
+•
+build construit l’image.
+•
+-t lui attribue un nom.
+•
+. désigne le répertoire courant.
+La commande docker build -t operis-hub -d . est incorrecte, car docker build ne reconnaît pas -d.
+Construire et démarrer toute l'application
+docker compose up --build
+Cette commande construit l’image et démarre les services avec leurs réseaux et volumes.
+Pour une exécution en arrière-plan :
+docker compose up -d --build
+
+
+
+
+Nouvelle configuration
+Service
+Adresse
+API depuis IntelliJ
+http://localhost:8083
+API depuis Docker
+http://localhost:8084
+PostgreSQL
+localhost:5436
+PostgreSQL de test
+localhost:5437
+pgAdmin
+http://localhost:5506
+La base applicative est operisDb, avec l’utilisateur et le mot de passe locaux operis.
+Les anciennes données PostgreSQL embarquées restent intactes. Elles ne sont pas automatiquement transférées.
+4. Différence entre les commandes Docker
+Construire uniquement ton image
+docker build -t operis-hub .
+•
+build construit l’image.
+•
+-t lui attribue un nom.
+•
+. désigne le répertoire courant.
+La commande docker build -t operis-hub -d . est incorrecte, car docker build ne reconnaît pas -d.
+Construire et démarrer toute l'application
+docker compose up --build
+Cette commande construit l’image et démarre les services avec leurs réseaux et volumes.
+Pour une exécution en arrière-plan :
+docker compose up -d --build
+5. Ton image Docker est disponible
+Je l’ai construite dans ton environnement Ubuntu WSL.
+Propriété
+Valeur
+Image
+operis-hub:latest
+Identifiant
+17621c450104
+Taille
+383 MB
+Pour l’exporter dans un fichier :
+docker save -o operis-hub.tar operis-hub:latest
+6. Vérification effectuée
+Tests run: 35
+Failures: 0

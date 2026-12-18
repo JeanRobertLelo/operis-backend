@@ -1,0 +1,41 @@
+= API Operis
+:toc: left
+:toc-title: Sommaire
+
+Remplacez <JWT> par le jeton obtenu lors de la connexion.
+
+== Consulter son compte
+
+include::{snippets}/account/http-request.adoc[]
+
+include::{snippets}/account/http-response.adoc[]
+
+== Lister les projets accessibles
+
+include::{snippets}/projects/http-request.adoc[]
+
+include::{snippets}/projects/http-response.adoc[]
+
+== Accès refusé à un non-membre
+
+include::{snippets}/access/http-request.adoc[]
+
+include::{snippets}/access/http-response.adoc[]
+
+== Lister les tâches du projet
+
+include::{snippets}/tasks/http-request.adoc[]
+
+include::{snippets}/tasks/http-response.adoc[]
+
+== Vérifier le droit d’export
+
+include::{snippets}/subscription/http-request.adoc[]
+
+include::{snippets}/subscription/http-response.adoc[]
+
+== Exporter les tâches terminées en janvier 2024
+
+include::{snippets}/csv/http-request.adoc[]
+
+include::{snippets}/csv/http-response.adoc[]

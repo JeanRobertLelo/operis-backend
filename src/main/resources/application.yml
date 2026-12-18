@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: operis
+  profiles:
+    active: ${PROFILE:local}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: 8083
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: false
+operis:
+  security:
+    # La valeur de secours est définie uniquement dans application-local.yml.
+    jwt-secret: "${OPERIS_JWT_SECRET:${operis.security.local-key:}}"
+    issuer: operis-api
+    ttl: 3600
+  demo:
+    enabled: false
+  billing:
+    self-service: false

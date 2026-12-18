@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5437/operis_test?currentSchema=${operis.test-schema:public}
+    username: postgres
+    password: operis_test
+  flyway:
+    schemas: ${operis.test-schema:public}
+operis:
+  demo:
+    enabled: false
+  billing:
+    self-service: true

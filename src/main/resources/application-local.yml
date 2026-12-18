@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5436/operisDb
+    username: operis
+    password: operis
+server:
+  address: 127.0.0.1
+operis:
+  security:
+    local-key: "in2X5kxTPk7M4fiPbmle6XTVO1KM01fZ8PtkylYmKDU="
+  demo:
+    enabled: true
+  billing:
+    self-service: true
